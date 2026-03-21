@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/25890175/README.md)
+[README (3).md](https://github.com/user-attachments/files/26153345/README.3.md)
 <div align="center">
 
 # Olá, eu sou o Nicolas! 👋
@@ -40,10 +40,10 @@ nicolas = {
 <div align="center">
 
 ### Linguagens
+![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 
@@ -59,6 +59,79 @@ nicolas = {
 ---
 
 ## 📂 Projetos em Destaque
+
+### 🧠 Rede Neural MLP em C Puro — Classificação de Padrões
+> Implementação completa de uma rede neural do zero, sem nenhuma biblioteca externa
+
+**Tecnologias:** C (C99) · Backpropagation · Matemática Computacional · Machine Learning
+
+Este projeto implementa um **Perceptron Multicamadas (MLP)** inteiramente em C puro para resolver um problema de classificação não-linearmente separável: dado um ponto `(x, y)`, prever se ele está **dentro ou fora de um círculo** de raio 1.0 centrado na origem.
+
+```
+Entrada (2)  →  Camada Oculta (8)  →  Saída (1)
+   x, y             sigmoide           0 ou 1
+```
+
+**Por que isso é difícil?** A fronteira entre dentro/fora é uma *curva* — nenhum perceptron simples resolve isso. É matematicamente equivalente ao XOR: exige camada oculta obrigatoriamente.
+
+- ✅ **Zero dependências** — nem mesmo `math.h` é usada
+- ✅ Exponencial implementada via **série de Taylor** (100 termos)
+- ✅ Raiz quadrada via **método de Newton-Raphson** (50 iterações)
+- ✅ **Gerador LCG** (Linear Congruential Generator) para dados pseudoaleatórios reproduzíveis
+- ✅ **Inicialização Xavier** (`1/√n`) para evitar saturação da sigmoide
+- ✅ **200 pontos de treino** e **50 de teste** gerados dinamicamente
+- ✅ **30.000 épocas** de treinamento com monitoramento do erro MSE
+- ✅ Acurácia superior a **90% no conjunto de teste**
+- ✅ Demonstração manual com pontos na borda da fronteira de decisão
+
+<details>
+<summary>📊 Ver exemplo de saída</summary>
+
+```
+========================================
+   REDE NEURAL EM C PURO
+   Problema: CIRCULO vs. FORA
+========================================
+
+Dados de treino : 200 pontos
+Dados de teste  : 50 pontos
+Arquitetura     : 2 -> 8 -> 1
+Taxa de aprendizado: 0.30
+Épocas: 30000
+
+--- TREINAMENTO ---
+Epoca     0  |  Erro MSE: 0.289541
+Epoca  5000  |  Erro MSE: 0.041832
+Epoca 10000  |  Erro MSE: 0.018754
+Epoca 15000  |  Erro MSE: 0.012301
+Epoca 20000  |  Erro MSE: 0.009876
+Epoca 25000  |  Erro MSE: 0.008412
+Epoca 29999  |  Erro MSE: 0.007654
+
+--- ACURÁCIA ---
+Treino : 192/200 = 96.0%
+Teste  :  47/50  = 94.0%
+
+--- DEMONSTRAÇÃO (pontos conhecidos) ---
+x        y        distancia  saida      correto?
+----------------------------------------------------
+0.00     0.00     0.0000     0.971243   OK
+0.50     0.50     0.7071     0.893451   OK
+0.80     0.80     1.1314     0.089234   OK
+1.50     0.00     1.5000     0.012341   OK
+0.99     0.00     0.9900     0.951234   OK
+1.01     0.00     1.0100     0.048765   OK
+```
+
+</details>
+
+**Para compilar e executar:**
+```bash
+gcc RedeNeural_Circulo.c -o RedeNeural_Circulo
+./RedeNeural_Circulo
+```
+
+---
 
 ### 🌐 Sistema de Cadastro de Usuários
 > Aplicação web completa com CRUD, arquitetura modular e persistência local
